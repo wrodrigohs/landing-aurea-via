@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurea Via — A Maior Comunidade Católica Colaborativa do Brasil</title>
+<meta name="description" content="Mais de 5.601 igrejas, 2.539 cidades e 27 estados já fazem parte da maior comunidade católica colaborativa do Brasil. Baixe grátis o Aurea Via.">
+<meta property="og:title" content="Aurea Via — A Igreja Católica do Brasil em Números">
+<meta property="og:description" content="Mapa colaborativo católico com missas, confissões, liturgia diária e orações. Gratuito, sem anúncios, feito por católicos.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Aurea Via",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android, iOS",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}
+}
+</script>
+<style>
+:root{
+  --gold: #d4af37;
+  --gold-light: #f4e5a1;
+  --black: #0a0a0a;
+  --black-2: #121212;
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(212,175,55,0.25);
+  --text-muted: #b3b3b3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background: var(--black);
+  color:#fff;
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+.gold-text{
+  background:linear-gradient(90deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px 36px;border-radius:14px;font-weight:700;font-size:1rem;
+  cursor:pointer;transition:all .3s ease;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#111;
+  box-shadow:0 10px 30px rgba(212,175,55,0.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(212,175,55,0.5);}
+.btn-outline{
+  background:transparent;border:1px solid var(--glass-border);color:#fff;
+}
+.btn-outline:hover{background:rgba(212,175,55,0.1);}
+.section{padding:100px 0;position:relative;}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;text-align:center;margin-bottom:16px;
+}
+.section-sub{
+  text-align:center;color:var(--text-muted);max-width:640px;margin:0 auto 60px;font-size:1.05rem;
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;background:rgba(10,10,10,0.7);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+nav .container{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px;}
+nav .btn{padding:10px 22px;font-size:.9rem;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding-top:100px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,0.15), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(212,175,55,0.08), transparent 50%),
+    var(--black);
+  position:relative;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;
+  background:rgba(212,175,55,0.1);border:1px solid var(--glass-border);
+  font-size:.85rem;color:var(--gold-light);margin-bottom:24px;
+}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1.15;margin-bottom:20px;}
+.hero p.sub{font-size:1.15rem;color:var(--text-muted);margin-bottom:36px;max-width:520px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+
+.mockup-wrap {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    /* SEM overflow: hidden aqui */
+}
+
+.mockup {
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;      /* recorte só da imagem, aqui dentro */
+    position: relative;
+}
+
+.mockup img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.floating-badge {
+    position: absolute;
+    z-index: 10;           /* garante que fiquem por cima da imagem */
+}
+
+.mockup::before{
+  content:'';position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  width:60px;height:6px;border-radius:10px;background:rgba(255,255,255,0.15);
+}
+.floating-badge{
+  position:absolute;padding:14px 20px;border-radius:14px;font-weight:700;font-size:.85rem;
+  animation:float 5s ease-in-out infinite;
+}
+.floating-badge.b1{top:15%;left:-30px;}
+.floating-badge.b2{bottom:20%;right:-20px;animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+/* STATS SECTION */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.stat-card{
+  padding:36px 24px;text-align:center;transition:transform .3s ease, border-color .3s ease;
+}
+.stat-card:hover{transform:translateY(-8px);border-color:var(--gold);}
+.stat-icon{font-size:2.2rem;margin-bottom:12px;}
+.stat-number{font-size:2.6rem;font-weight:800;}
+.stat-label{color:var(--text-muted);margin-top:8px;font-size:.95rem;}
+.stats-footer{
+  text-align:center;margin-top:50px;color:var(--text-muted);font-size:.95rem;
+  max-width:640px;margin-left:auto;margin-right:auto;
+}
+
+/* SPLIT SECTIONS: ranking + live text */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.rank-list{display:flex;flex-direction:column;gap:14px;}
+.rank-item{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 22px;
+}
+.rank-item .place{display:flex;align-items:center;gap:14px;font-weight:600;}
+.rank-item .medal{font-size:1.3rem;}
+.rank-item .count{font-weight:800;color:var(--gold-light);}
+.live-text{font-size:1.3rem;line-height:1.6;color:#eee;}
+.live-dot{
+  display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ade80;
+  margin-right:10px;animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,0.6);}70%{box-shadow:0 0 0 10px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
+
+/* MAP */
+.brasil-map{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:520px;margin:0 auto;
+}
+.state-tile{
+  aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;background:rgba(212,175,55,0.08);border:1px solid var(--glass-border);
+  transition:all .3s ease;
+}
+.state-tile.strong{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#111;}
+.state-tile.medium{background:rgba(212,175,55,0.35);}
+.state-tile:hover{transform:scale(1.08);}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.feature-card{padding:30px 22px;text-align:center;}
+.feature-card .icon{font-size:2rem;margin-bottom:14px;}
+.feature-card h3{font-size:1rem;font-weight:700;}
+
+/* COLLAB CTA */
+.collab{
+  text-align:center;padding:80px 40px;background:
+  linear-gradient(135deg, rgba(212,175,55,0.12), rgba(212,175,55,0.02));
+}
+.collab .big-number{font-size:3.2rem;font-weight:800;margin:20px 0;}
+
+/* WHY LIST */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:0 auto;}
+.why-item{display:flex;align-items:center;gap:12px;padding:16px 20px;}
+.why-item .check{color:var(--gold);font-weight:800;}
+
+/* FINAL CTA */
+.final-cta{
+  text-align:center;padding:120px 24px;position:relative;
+  background:radial-gradient(circle at 50% 30%, rgba(212,175,55,0.18), transparent 60%), var(--black);
+}
+.final-cta h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:18px;}
+.final-cta p{color:var(--text-muted);max-width:600px;margin:0 auto 36px;font-size:1.1rem;}
+
+/* FOOTER */
+footer{padding:50px 0;border-top:1px solid rgba(255,255,255,0.05);text-align:center;color:var(--text-muted);font-size:.9rem;}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;}
+  .hero p.sub{margin:0 auto 36px;}
+  .hero-ctas{justify-content:center;}
+  .mockup-wrap{margin-top:40px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:1fr;}
+}
+@media(max-width:520px){
+  .stats-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .brasil-map{grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo gold-text">Aurea Via</div>
+    <a href="https://play.google.com/store/apps/details?id=br.com.aplicativoswr.aureavia" class="btn btn-primary">Baixar Grátis</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">🏛 5.601 igrejas cadastradas</div>
+      <h1>A maior comunidade católica <span class="gold-text">colaborativa</span> do Brasil</h1>
+      <p class="sub">Missas, confissões, liturgia diária e orações — tudo construído em tempo real por católicos de todo o país. Gratuito, sem anúncios, feito pela comunidade.</p>
+      <div class="hero-ctas">
+        <a href="https://play.google.com/store/apps/details?id=br.com.aplicativoswr.aureavia" class="btn btn-primary">Baixar Gratuitamente</a>
+        <a href="#numeros" class="btn btn-outline">Ver os números</a>
+      </div>
+    </div>
+    <div class="mockup-wrap">
+    <div class="mockup">
+        <img src="home.jpeg" alt="Aplicativo Aurea Via">
+    </div>
+    <div class="floating-badge glass b1">⛪ +5.601 igrejas</div>
+    <div class="floating-badge glass b2">🙏 17.390 missas</div>
+</div>
+  </div>
+</section>
+
+<section class="section" id="numeros">
+  <div class="container">
+    <h2 class="section-title reveal">A Igreja Católica do Brasil, <span class="gold-text">em números</span></h2>
+    <p class="section-sub reveal">Mais de 5 mil igrejas já fazem parte da maior comunidade católica colaborativa do país.</p>
+    <div class="stats-grid">
+      <div class="glass stat-card reveal"><div class="stat-icon">🏛</div><div class="stat-number gold-text" data-count="5601">0</div><div class="stat-label">Igrejas cadastradas</div></div>
+      <div class="glass stat-card reveal"><div class="stat-icon">📍</div><div class="stat-number gold-text" data-count="2539">0</div><div class="stat-label">Cidades atendidas</div></div>
+      <div class="glass stat-card reveal"><div class="stat-icon">⛪</div><div class="stat-number gold-text" data-count="27">0</div><div class="stat-label">Estados brasileiros</div></div>
+      <div class="glass stat-card reveal"><div class="stat-icon">🙏</div><div class="stat-number gold-text" data-count="17390">0</div><div class="stat-label">Horários de Missa</div></div>
+      <div class="glass stat-card reveal"><div class="stat-icon">✝</div><div class="stat-number gold-text" data-count="2012">0</div><div class="stat-label">Horários de Confissão</div></div>
+      <div class="glass stat-card reveal"><div class="stat-icon">🌎</div><div class="stat-number gold-text" data-count="100" data-suffix="%">0%</div><div class="stat-label">Cobertura nacional</div></div>
+    </div>
+    <p class="stats-footer reveal">Todos esses dados são construídos pela própria comunidade católica, garantindo informações sempre atualizadas.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--black-2);">
+  <div class="container split">
+    <div class="reveal">
+      <h2 class="section-title" style="text-align:left;">O Brasil inteiro já está sendo mapeado</h2>
+      <div class="rank-list">
+        <div class="glass rank-item"><span class="place"><span class="medal">🥇</span> São Paulo</span><span class="count">918 igrejas</span></div>
+        <div class="glass rank-item"><span class="place"><span class="medal">🥈</span> Minas Gerais</span><span class="count">800 igrejas</span></div>
+        <div class="glass rank-item"><span class="place"><span class="medal">🥉</span> Bahia</span><span class="count">579 igrejas</span></div>
+        <div class="glass rank-item"><span class="place">4º Paraná</span><span class="count">398 igrejas</span></div>
+        <div class="glass rank-item"><span class="place">5º Ceará</span><span class="count">371 igrejas</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="live-text"><span class="live-dot"></span>Enquanto você lê esta página, novos horários estão sendo cadastrados por católicos de todo o Brasil.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Onde o Aurea Via já é <span class="gold-text">mais forte</span></h2>
+    <p class="section-sub reveal">Capilaridade real, cidade por cidade.</p>
+    <div class="rank-list" style="max-width:600px;margin:0 auto;">
+      <div class="glass rank-item reveal"><span class="place"><span class="medal">🏆</span> Brasília</span><span class="count">101 igrejas</span></div>
+      <div class="glass rank-item reveal"><span class="place">São Paulo</span><span class="count">94 igrejas</span></div>
+      <div class="glass rank-item reveal"><span class="place">Fortaleza</span><span class="count">73 igrejas</span></div>
+      <div class="glass rank-item reveal"><span class="place">Belo Horizonte</span><span class="count">61 igrejas</span></div>
+      <div class="glass rank-item reveal"><span class="place">Goiânia</span><span class="count">60 igrejas</span></div>
+      <div class="glass rank-item reveal"><span class="place">Campo Grande</span><span class="count">39 igrejas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--black-2);">
+  <div class="container">
+    <h2 class="section-title reveal">Cobertura em <span class="gold-text">todo o território nacional</span></h2>
+    <p class="section-sub reveal">Estados com maior concentração de igrejas cadastradas ficam em destaque dourado.</p>
+    <div class="brasil-map reveal">
+      <div class="state-tile strong">SP</div><div class="state-tile strong">MG</div><div class="state-tile strong">BA</div>
+      <div class="state-tile medium">PR</div><div class="state-tile medium">CE</div><div class="state-tile medium">RS</div>
+      <div class="state-tile medium">GO</div><div class="state-tile medium">DF</div><div class="state-tile medium">PE</div>
+      <div class="state-tile">SC</div><div class="state-tile">PA</div><div class="state-tile">MA</div>
+      <div class="state-tile">MT</div><div class="state-tile">MS</div><div class="state-tile">PB</div>
+      <div class="state-tile">RN</div><div class="state-tile">AL</div><div class="state-tile">PI</div>
+      <div class="state-tile">SE</div><div class="state-tile">RO</div><div class="state-tile">TO</div>
+      <div class="state-tile">AM</div><div class="state-tile">AP</div><div class="state-tile">AC</div>
+      <div class="state-tile">RR</div><div class="state-tile">ES</div><div class="state-tile">RJ</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Muito mais que um <span class="gold-text">mapa</span></h2>
+    <div class="features-grid">
+      <div class="glass feature-card reveal"><div class="icon">📖</div><h3>Liturgia diária</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">🇻🇦</div><h3>Orações em Latim</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">🙏</div><h3>Pedidos de oração</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">🔔</div><h3>Lembrete do Ângelus</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">🛡</div><h3>Ranking de colaboradores</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">📍</div><h3>Mapa nacional de igrejas</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">✝</div><h3>Confissões</h3></div>
+      <div class="glass feature-card reveal"><div class="icon">⛪</div><h3>Missas</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="glass collab reveal">
+      <h2 class="section-title">Você pode ajudar a Igreja crescer</h2>
+      <p class="section-sub" style="margin-bottom:0;">Existem mais de</p>
+      <div class="big-number gold-text">2.800 igrejas</div>
+      <p class="section-sub" style="margin-bottom:36px;">que ainda precisam ter seus horários cadastrados. Sua contribuição pode ajudar milhares de católicos.</p>
+      <a href="https://play.google.com/store/apps/details?id=br.com.aplicativoswr.aureavia" class="btn btn-primary">Quero colaborar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--black-2);">
+  <div class="container">
+    <h2 class="section-title reveal">Por que baixar o <span class="gold-text">Aurea Via</span>?</h2>
+    <div class="why-grid">
+      <div class="glass why-item reveal"><span class="check">✔</span> Não possui anúncios</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Gratuito</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Feito por católicos</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Cobertura nacional</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Horários atualizados pela comunidade</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Ranking dos maiores colaboradores</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Funciona em viagens</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Liturgia diária</div>
+      <div class="glass why-item reveal"><span class="check">✔</span> Orações em Português e Latim</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Via Sacra</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Exame de confissão</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Leitura de livro</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Pedidos de oração</div>
+	  <div class="glass why-item reveal"><span class="check">✔</span> Notícias oficiais</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="download">
+  <h2 class="reveal">Junte-se à maior comunidade colaborativa católica do Brasil</h2>
+  <p class="reveal">Mais de 5.600 igrejas, 17 mil horários de missa. Católicos construindo diariamente o maior mapa católico do país.</p>
+  <a href="https://play.google.com/store/apps/details?id=br.com.aplicativoswr.aureavia" class="btn btn-primary reveal" style="padding:20px 48px;font-size:1.1rem;">BAIXAR GRATUITAMENTE</a>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Aurea Via — Feito por católicos, para católicos. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); }
+    });
+  },{threshold:0.15});
+  reveals.forEach(el=>obs.observe(el));
+
+  const counters = document.querySelectorAll('.stat-number');
+  const counterObs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'),10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1600;
+        const start = performance.now();
+        function tick(now){
+          const progress = Math.min((now-start)/duration,1);
+          const eased = 1-Math.pow(1-progress,3);
+          const value = Math.floor(eased*target);
+          el.textContent = value.toLocaleString('pt-BR')+suffix;
+          if(progress<1){ requestAnimationFrame(tick); }
+        }
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      }
+    });
+  },{threshold:0.4});
+  counters.forEach(el=>counterObs.observe(el));
+});
+</script>
+
+</body>
+</html>
